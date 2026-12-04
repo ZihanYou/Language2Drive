@@ -143,12 +143,17 @@ assert results['tracks']['carla']['rows'][0]['L2D'] == 12.20
 assert results['tracks']['realsim']['rows'][1]['DrivingScore'] == 97.17
 care = next(row for row in results['tracks']['nuscenes']['rows'] if row['model'] == 'CARE-Drive Eq. (36) Step 99')
 assert [care[m] for m in ('SemSISR', 'SemCFPS', 'SCS', 'PCS')] == [25.83, 1.67, 42.22, 8.75]
-assert care['regime'] == 'fine-tuned' and care['supplement']['SRG'] == 45.26 and care['supplement']['NBD'] == 9.07
+assert care['regime'] == 'fine-tuned' and care['cohort'] == 'subsequent'
+assert care['supplement']['SRG'] == 45.26 and care['supplement']['NBD'] == 9.07
 glance = next(row for row in results['tracks']['navsim']['rows'] if row['model'] == 'SuperGlance')
 assert [glance[m] for m in ('SemSISR', 'SemCFPS', 'SCS', 'PCS')] == [26.3, 0.0, 27.6, 23.6]
+assert glance['cohort'] == 'subsequent'
 corrected = {row['model']: row for row in results['tracks']['navsim_corrected']['rows']}
 assert [corrected['SuperGlance'][m] for m in ('SemSISR', 'SemCFPS', 'SCS', 'PCS')] == [40.5, 21.1, 65.0, 56.5]
 assert corrected['DriveMA-2B']['SemSISR'] == 20.4 and corrected['SuperGlance, no instruction']['role'] == 'control'
+assert corrected['DriveMA-2B'].get('cohort') != 'subsequent'
+assert all(row['cohort'] == 'subsequent' for name, row in corrected.items() if name.startswith('SuperGlance'))
+assert 'Later test' in (DOCS / 'app.js').read_text()
 assert 'navsim_corrected' in (DOCS / 'index.html').read_text()
 models = json.loads((DOCS / 'data/models.json').read_text())['models']
 references = {name: model for name, model in models.items()}

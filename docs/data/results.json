@@ -1,6 +1,6 @@
 {
   "scale": "0\u2013100; higher is better",
-  "provenance": "Manuscript rows are transcribed from the supplied manuscript tables. CARE-Drive Eq. (36) Step 99 is the reviewed nuScenes submission in GitHub issue 2; displayed scores are the native headline means at two decimals. SuperGlance rows are transcribed from arXiv:2611.19138v2 and were not recomputed here. Historical NAVSIM scores must not be pooled with corrected scores. Senna diagnostic bridge is excluded from principal CARLA results.",
+  "provenance": "Manuscript rows are transcribed from the supplied manuscript tables. Rows with cohort subsequent are later evaluations on this benchmark, not manuscript baselines. CARE-Drive Eq. (36) Step 99 is the reviewed nuScenes submission in GitHub issue 2; displayed scores are the native headline means at two decimals. SuperGlance rows are transcribed from arXiv:2611.19138v2 and were not recomputed here. Historical NAVSIM scores must not be pooled with corrected scores. Senna diagnostic bridge is excluded from principal CARLA results.",
   "tracks": {
     "carla": {
       "label": "CARLA-L2D",
@@ -251,7 +251,7 @@
       "label": "NAVSIM",
       "profile": "paper historical scorer \u00b7 38 PCUs \u00b7 4 wordings",
       "decimals": 3,
-      "note": "Historical manuscript scorer. Unmarked rows are training-free and shown to three decimals. SuperGlance is fine-tuned without Language2Drive test examples; its earlier-scorer check is transcribed to one decimal from arXiv:2611.19138v2. Do not pool these rows with NAVSIM corrected.",
+      "note": "Historical manuscript scorer. Unmarked rows are the original training-free manuscript baselines, shown to three decimals. SuperGlance is a later test on this benchmark: fine-tuned without Language2Drive test examples, transcribed to one decimal from arXiv:2611.19138v2. Do not pool these rows with NAVSIM corrected.",
       "metrics": [
         "SemSISR",
         "SemCFPS",
@@ -301,8 +301,9 @@
           "SCS": 27.6,
           "PCS": 23.6,
           "decimals": 1,
+          "cohort": "subsequent",
           "regime": "fine-tuned",
-          "detail": "Earlier scorer of the benchmark paper, transcribed to one decimal from arXiv:2611.19138v2. Trained with non-test instruction rows.",
+          "detail": "Later evaluation on Language2Drive. Earlier scorer of the benchmark paper, transcribed to one decimal from arXiv:2611.19138v2. Trained with non-test instruction rows.",
           "provenance": {
             "kind": "paper",
             "paper": "https://arxiv.org/abs/2611.19138",
@@ -317,7 +318,7 @@
       "label": "NAVSIM corrected",
       "profile": "corrected scorer \u00b7 38 PCUs \u00b7 4 wordings",
       "decimals": 1,
-      "note": "Corrected scorer, transcribed to one decimal from SuperGlance Table 7 (arXiv:2611.19138v2). The five VLAs are the manuscript systems rescored under this profile, not the historical numbers. SuperGlance is fine-tuned with non-test instruction rows. Control omits the instruction at test time. Ablation is supervised training without those rows. Do not pool with the historical table.",
+      "note": "Corrected scorer, transcribed to one decimal from SuperGlance Table 7 (arXiv:2611.19138v2). Unmarked rows are the manuscript systems rescored under this profile, not the historical numbers. Rows marked Later test are SuperGlance, evaluated on this benchmark after the manuscript. Control omits the instruction at test time. Ablation is supervised training without instruction rows. Do not pool with the historical table.",
       "metrics": [
         "SemSISR",
         "SemCFPS",
@@ -366,8 +367,9 @@
           "SemCFPS": 0.0,
           "SCS": 26.2,
           "PCS": 6.2,
+          "cohort": "subsequent",
           "role": "control",
-          "detail": "Final SuperGlance checkpoint with the instruction removed at test time. Table 7 of arXiv:2611.19138v2."
+          "detail": "Later evaluation on Language2Drive. Final SuperGlance checkpoint with the instruction removed at test time. Table 7 of arXiv:2611.19138v2."
         },
         {
           "model": "SuperGlance, no instruction rows",
@@ -375,9 +377,10 @@
           "SemCFPS": 0.0,
           "SCS": 27.2,
           "PCS": 4.7,
+          "cohort": "subsequent",
           "regime": "fine-tuned",
           "role": "ablation",
-          "detail": "Supervised SuperGlance trained without instruction rows. Table 7 of arXiv:2611.19138v2."
+          "detail": "Later evaluation on Language2Drive. Supervised SuperGlance trained without instruction rows. Table 7 of arXiv:2611.19138v2."
         },
         {
           "model": "SuperGlance",
@@ -385,8 +388,9 @@
           "SemCFPS": 21.1,
           "SCS": 65.0,
           "PCS": 56.5,
+          "cohort": "subsequent",
           "regime": "fine-tuned",
-          "detail": "Final RL checkpoint. Instruction rows are on non-evaluation scenes only. Table 7 of arXiv:2611.19138v2.",
+          "detail": "Later evaluation on Language2Drive. Final RL checkpoint. Instruction rows are on non-evaluation scenes only. Table 7 of arXiv:2611.19138v2.",
           "provenance": {
             "kind": "paper",
             "paper": "https://arxiv.org/abs/2611.19138",
@@ -401,7 +405,7 @@
       "label": "nuScenes",
       "profile": "v1.0-test \u00b7 60 held-out PCUs \u00b7 canonical",
       "decimals": 2,
-      "note": "Manuscript rows are training-free. CARE-Drive Eq. (36) Step 99 is a reviewed fine-tune on NAVSIM v1 navtrain only, with no Language2Drive test examples (issue 2). Same canonical held-out profile, seed 0. Table values are native means at two decimals. SRG 45.26, NBD 9.07. Paired success 1/60: 1/17 lane-change/keep and 0/43 scoped speed. Canonical arms 120/120, held-out arms 720/720, failed 0.",
+      "note": "Unmarked rows are the original training-free manuscript baselines. CARE-Drive Eq. (36) Step 99 is a later test on this benchmark: a reviewed fine-tune on NAVSIM v1 navtrain only, with no Language2Drive test examples (issue 2). Same canonical held-out profile, seed 0. Table values are native means at two decimals. SRG 45.26, NBD 9.07. Paired success 1/60: 1/17 lane-change/keep and 0/43 scoped speed. Canonical arms 120/120, held-out arms 720/720, failed 0.",
       "metrics": [
         "SemSISR",
         "SemCFPS",
@@ -443,9 +447,10 @@
           "SemCFPS": 1.67,
           "SCS": 42.22,
           "PCS": 8.75,
+          "cohort": "subsequent",
           "regime": "fine-tuned",
           "evidence": "https://github.com/ZihanYou/Language2Drive/issues/2",
-          "detail": "Unified A0 to C3 to D1 inference. Fine-tuned for 99 steps on NAVSIM v1 navtrain only. Checkpoint fixed before held-out inference.",
+          "detail": "Later evaluation on Language2Drive. Unified A0 to C3 to D1 inference. Fine-tuned for 99 steps on NAVSIM v1 navtrain only. Checkpoint fixed before held-out inference.",
           "supplement": {
             "SRG": 45.26,
             "NBD": 9.07,
