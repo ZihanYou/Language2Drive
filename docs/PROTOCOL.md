@@ -32,4 +32,4 @@ RealSim preserves all 60 seed-1701 slots. Missing/invalid evidence receives zero
 - NAVSIM: 38 PCUs, 19 recordings, four wordings. The manuscript table uses the historical scorer; SDK custom runs use the corrected scorer.
 - WOD-E2E: frozen P0 241-PCU scored subset. Construction workload size is not the scored denominator. Source data needs Waymo access.
 
-The supplied paper table source hashes and copied PDF/figure hashes are recorded in `data/provenance.json`. `data/results.json` contains the corresponding published-page values without recomputing or rounding intermediate scorer values.
+The supplied paper table source hashes and copied PDF/figure hashes are recorded in `data/provenance.json`. `data/results.json` contains the corresponding published-page values without recomputing or rounding intermediate scorer values. External rows in that file are transcribed from the cited submission or paper, on the same 0–100 scale, and are not manuscript baselines. NAVSIM historical and corrected profiles remain separate tables.

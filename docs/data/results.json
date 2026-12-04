@@ -1,6 +1,6 @@
 {
   "scale": "0\u2013100; higher is better",
-  "provenance": "Transcribed from the supplied manuscript tables. Historical NAVSIM scores must not be pooled with corrected scores. Senna diagnostic bridge is excluded from principal CARLA results.",
+  "provenance": "Manuscript rows are transcribed from the supplied manuscript tables. CARE-Drive Eq. (36) Step 99 is the reviewed nuScenes submission in GitHub issue 2; displayed scores are the native headline means at two decimals. SuperGlance rows are transcribed from arXiv:2611.19138v2 and were not recomputed here. Historical NAVSIM scores must not be pooled with corrected scores. Senna diagnostic bridge is excluded from principal CARLA results.",
   "tracks": {
     "carla": {
       "label": "CARLA-L2D",
@@ -250,6 +250,8 @@
     "navsim": {
       "label": "NAVSIM",
       "profile": "paper historical scorer \u00b7 38 PCUs \u00b7 4 wordings",
+      "decimals": 3,
+      "note": "Historical manuscript scorer. Unmarked rows are training-free and shown to three decimals. SuperGlance is fine-tuned without Language2Drive test examples; its earlier-scorer check is transcribed to one decimal from arXiv:2611.19138v2. Do not pool these rows with NAVSIM corrected.",
       "metrics": [
         "SemSISR",
         "SemCFPS",
@@ -291,13 +293,115 @@
           "SemCFPS": 0.0,
           "SCS": 8.428,
           "PCS": 0.0
+        },
+        {
+          "model": "SuperGlance",
+          "SemSISR": 26.3,
+          "SemCFPS": 0.0,
+          "SCS": 27.6,
+          "PCS": 23.6,
+          "decimals": 1,
+          "regime": "fine-tuned",
+          "detail": "Earlier scorer of the benchmark paper, transcribed to one decimal from arXiv:2611.19138v2. Trained with non-test instruction rows.",
+          "provenance": {
+            "kind": "paper",
+            "paper": "https://arxiv.org/abs/2611.19138",
+            "version": "v2",
+            "location": "earlier-scorer check in the instructions appendix"
+          }
         }
       ],
       "source": "source/tables/offline_main.tex"
     },
+    "navsim_corrected": {
+      "label": "NAVSIM corrected",
+      "profile": "corrected scorer \u00b7 38 PCUs \u00b7 4 wordings",
+      "decimals": 1,
+      "note": "Corrected scorer, transcribed to one decimal from SuperGlance Table 7 (arXiv:2611.19138v2). The five VLAs are the manuscript systems rescored under this profile, not the historical numbers. SuperGlance is fine-tuned with non-test instruction rows. Control omits the instruction at test time. Ablation is supervised training without those rows. Do not pool with the historical table.",
+      "metrics": [
+        "SemSISR",
+        "SemCFPS",
+        "SCS",
+        "PCS"
+      ],
+      "rows": [
+        {
+          "model": "Qwen-Drive-1.0-4B",
+          "SemSISR": 15.8,
+          "SemCFPS": 0.0,
+          "SCS": 25.3,
+          "PCS": 2.8
+        },
+        {
+          "model": "AutoVLA",
+          "SemSISR": 18.8,
+          "SemCFPS": 0.0,
+          "SCS": 30.2,
+          "PCS": 5.4
+        },
+        {
+          "model": "DriveMA-2B",
+          "SemSISR": 20.4,
+          "SemCFPS": 0.0,
+          "SCS": 30.6,
+          "PCS": 6.7
+        },
+        {
+          "model": "ReCogDrive",
+          "SemSISR": 13.2,
+          "SemCFPS": 0.0,
+          "SCS": 22.5,
+          "PCS": 2.8
+        },
+        {
+          "model": "OneVL",
+          "SemSISR": 20.7,
+          "SemCFPS": 0.0,
+          "SCS": 30.5,
+          "PCS": 4.6
+        },
+        {
+          "model": "SuperGlance, no instruction",
+          "SemSISR": 11.8,
+          "SemCFPS": 0.0,
+          "SCS": 26.2,
+          "PCS": 6.2,
+          "role": "control",
+          "detail": "Final SuperGlance checkpoint with the instruction removed at test time. Table 7 of arXiv:2611.19138v2."
+        },
+        {
+          "model": "SuperGlance, no instruction rows",
+          "SemSISR": 15.8,
+          "SemCFPS": 0.0,
+          "SCS": 27.2,
+          "PCS": 4.7,
+          "regime": "fine-tuned",
+          "role": "ablation",
+          "detail": "Supervised SuperGlance trained without instruction rows. Table 7 of arXiv:2611.19138v2."
+        },
+        {
+          "model": "SuperGlance",
+          "SemSISR": 40.5,
+          "SemCFPS": 21.1,
+          "SCS": 65.0,
+          "PCS": 56.5,
+          "regime": "fine-tuned",
+          "detail": "Final RL checkpoint. Instruction rows are on non-evaluation scenes only. Table 7 of arXiv:2611.19138v2.",
+          "provenance": {
+            "kind": "paper",
+            "paper": "https://arxiv.org/abs/2611.19138",
+            "version": "v2",
+            "location": "Table 7"
+          }
+        }
+      ],
+      "source": "arXiv:2611.19138v2 Table 7"
+    },
     "nuscenes": {
       "label": "nuScenes",
       "profile": "v1.0-test \u00b7 60 held-out PCUs \u00b7 canonical",
+      "decimals": 2,
+      "note": "Manuscript rows are training-free. CARE-Drive Eq. (36) Step 99 is a reviewed fine-tune on NAVSIM v1 navtrain only, with no Language2Drive test examples (issue 2). Same canonical held-out profile, seed 0. Table values are native means at two decimals. SRG 45.26, NBD 9.07. Paired success 1/60: 1/17 lane-change/keep and 0/43 scoped speed. Canonical arms 120/120, held-out arms 720/720, failed 0.",
       "metrics": [
         "SemSISR",
         "SemCFPS",
@@ -332,6 +436,44 @@
           "SemCFPS": 0.0,
           "SCS": 29.24,
           "PCS": 8.61
+        },
+        {
+          "model": "CARE-Drive Eq. (36) Step 99",
+          "SemSISR": 25.83,
+          "SemCFPS": 1.67,
+          "SCS": 42.22,
+          "PCS": 8.75,
+          "regime": "fine-tuned",
+          "evidence": "https://github.com/ZihanYou/Language2Drive/issues/2",
+          "detail": "Unified A0 to C3 to D1 inference. Fine-tuned for 99 steps on NAVSIM v1 navtrain only. Checkpoint fixed before held-out inference.",
+          "supplement": {
+            "SRG": 45.26,
+            "NBD": 9.07,
+            "paired_success": "1/60",
+            "lane_change_keep_pairs": "1/17",
+            "scoped_speed_pairs": "0/43"
+          },
+          "provenance": {
+            "kind": "community",
+            "issue": "https://github.com/ZihanYou/Language2Drive/issues/2",
+            "evidence": "https://github.com/user-attachments/files/35853637/care-drive-eq36-step99-nuscenes-evidence.zip",
+            "paper": "https://arxiv.org/abs/2611.15360",
+            "profile": "nuscenes-paper-1.0",
+            "release": "nuscenes-test-v1.0.0",
+            "evaluator": "d6ca4eae429ad159dd24a7e3963ad5d85d97b676",
+            "checkpoint_sha256": "747e6783db7e89c6c01b9b0bc6b72c39353b21db8b63b9474456a2ae54470ca7",
+            "adapter_sha256": "ebaa0429ed2191995dc4c3b431f8a25ef988dd27eb455e4ab3be49fb45e39022",
+            "predictions_sha256": "39b8c789af25579e0599c74e736b4e9e18a359367279d3b15e27d72dccdcb278",
+            "native_score_sha256": "cefbe5195b638918298e344bda883e7fd013b03bc9e201fa4decb2061b588ec2",
+            "native_means": {
+              "SemSISR": 25.833333333333336,
+              "SemCFPS": 1.6666666666666667,
+              "SCS": 42.22222222222222,
+              "PCS": 8.75,
+              "SRG": 45.2630467158813,
+              "NBD": 9.070587400831135
+            }
+          }
         }
       ],
       "source": "source/tables/offline_main.tex"
