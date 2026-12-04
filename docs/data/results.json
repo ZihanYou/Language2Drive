@@ -1,6 +1,6 @@
 {
   "scale": "0\u2013100; higher is better",
-  "provenance": "Manuscript rows are transcribed from the supplied manuscript tables. Rows with cohort subsequent are later evaluations on this benchmark, not manuscript baselines. CARE-Drive Eq. (36) Step 99 is the reviewed nuScenes submission in GitHub issue 2; displayed scores are the native headline means at two decimals. SuperGlance rows are transcribed from arXiv:2611.19138v2 and were not recomputed here. Historical NAVSIM scores must not be pooled with corrected scores. Senna diagnostic bridge is excluded from principal CARLA results.",
+  "provenance": "Manuscript rows are transcribed from the supplied manuscript tables. Rows with cohort subsequent are later evaluations on this benchmark, not manuscript baselines. CARE-Drive is the reviewed nuScenes submission in GitHub issue 2; displayed scores are the native headline means at two decimals. SuperGlance rows are transcribed from arXiv:2611.19138v2 and were not recomputed here. Historical NAVSIM scores must not be pooled with corrected scores. Senna diagnostic bridge is excluded from principal CARLA results.",
   "tracks": {
     "carla": {
       "label": "CARLA-L2D",
@@ -405,7 +405,7 @@
       "label": "nuScenes",
       "profile": "v1.0-test \u00b7 60 held-out PCUs \u00b7 canonical",
       "decimals": 2,
-      "note": "Unmarked rows are the original training-free manuscript baselines. CARE-Drive Eq. (36) Step 99 is a later test on this benchmark: a reviewed fine-tune on NAVSIM v1 navtrain only, with no Language2Drive test examples (issue 2). Same canonical held-out profile, seed 0. Table values are native means at two decimals. SRG 45.26, NBD 9.07. Paired success 1/60: 1/17 lane-change/keep and 0/43 scoped speed. Canonical arms 120/120, held-out arms 720/720, failed 0.",
+      "note": "Unmarked rows are the original training-free manuscript baselines. CARE-Drive is a later test on this benchmark: a reviewed fine-tune on NAVSIM v1 navtrain only, with no Language2Drive test examples (issue 2). Same canonical held-out profile, seed 0. Table values are native means at two decimals. SRG 45.26, NBD 9.07. Paired success 1/60: 1/17 lane-change/keep and 0/43 scoped speed. Canonical arms 120/120, held-out arms 720/720, failed 0.",
       "metrics": [
         "SemSISR",
         "SemCFPS",
@@ -442,7 +442,7 @@
           "PCS": 8.61
         },
         {
-          "model": "CARE-Drive Eq. (36) Step 99",
+          "model": "CARE-Drive",
           "SemSISR": 25.83,
           "SemCFPS": 1.67,
           "SCS": 42.22,

@@ -137,9 +137,9 @@ v1.0-test · 60 held-out PCUs · canonical.
 | [UniDriveVLA](https://arxiv.org/abs/2604.02190) | 16.67 | 0.00 | 25.00 | 0.00 |
 | [OpenDriveVLA-0.5B](https://arxiv.org/abs/2503.23463) | 13.33 | 3.33 | 19.06 | 4.30 |
 | [OmniDrive](https://arxiv.org/abs/2405.01533) | 7.50 | 0.00 | 29.24 | 8.61 |
-| [CARE-Drive Eq. (36) Step 99](https://arxiv.org/abs/2611.15360) · later test · fine-tuned · [issue](https://github.com/ZihanYou/Language2Drive/issues/2) | 25.83 | 1.67 | 42.22 | 8.75 |
+| [CARE-Drive](https://arxiv.org/abs/2611.15360) · later test · fine-tuned · [issue](https://github.com/ZihanYou/Language2Drive/issues/2) | 25.83 | 1.67 | 42.22 | 8.75 |
 
-Unmarked rows are the original training-free manuscript baselines. CARE-Drive Eq. (36) Step 99 is a later test on this benchmark: a reviewed fine-tune on NAVSIM v1 navtrain only, with no Language2Drive test examples. It uses the same `nuscenes-paper-1.0` canonical held-out profile, seed 0. Displayed values are the native means at two decimals. SRG 45.26, NBD 9.07. Paired success 1/60 (1/17 lane-change/keep, 0/43 scoped speed). Canonical arms 120/120.
+Unmarked rows are the original training-free manuscript baselines. CARE-Drive is a later test on this benchmark: a reviewed fine-tune on NAVSIM v1 navtrain only, with no Language2Drive test examples. It uses the same `nuscenes-paper-1.0` canonical held-out profile, seed 0. Displayed values are the native means at two decimals. SRG 45.26, NBD 9.07. Paired success 1/60 (1/17 lane-change/keep, 0/43 scoped speed). Canonical arms 120/120.
 
 </details>
 
