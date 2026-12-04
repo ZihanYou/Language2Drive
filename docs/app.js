@@ -78,7 +78,7 @@ function render() {
   if (row.cohort === 'subsequent') name.append(mark('Later test', 'regime later', 'Evaluated on Language2Drive after the manuscript baselines.'));
   if (row.role === 'control') name.append(mark('Control', 'regime control', row.detail));
   else if (row.role === 'ablation') name.append(mark('Ablation', 'regime control', row.detail));
-  else if (row.regime === 'fine-tuned') name.append(mark('Fine-tuned', 'regime', row.detail));
+  else if (row.regime === 'submitted') name.append(mark('Submitted', 'regime', row.detail));
   if (row.evidence) { const link = document.createElement('a'); link.href = row.evidence; link.className = 'row-source'; link.textContent = 'issue'; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.title = 'Reviewed submission'; name.append(link); }
   tr.append(name);
   track.metrics.forEach(metric => { const td = document.createElement('td'); td.textContent = row[metric].toFixed(digitsFor(row)); const best = Math.max(...rows.map(r => r[metric])); if (row[metric] === best && best > 0) td.classList.add('best'); if (metric === activeMetric) td.classList.add('sort-column'); tr.append(td); });
@@ -91,4 +91,4 @@ function render() {
 }
 $$('.results-tabs button').forEach((button, index, buttons) => { button.addEventListener('click', () => { if (!results) return; activeTrack = button.dataset.track; render(); }); button.addEventListener('keydown', event => { let next; if(event.key === 'ArrowRight') next=(index+1)%buttons.length; if(event.key === 'ArrowLeft') next=(index+buttons.length-1)%buttons.length; if(event.key === 'Home') next=0; if(event.key === 'End') next=buttons.length-1; if(next !== undefined) {event.preventDefault(); buttons[next].focus(); buttons[next].click();} }); });
 $('#sort-metric').addEventListener('change', event => { activeMetric = event.target.value; render(); window.L2DMetrics.select(activeMetric); });
-Promise.all([window.L2DModels.ready, fetch('data/results.json?v=6').then(response => { if(!response.ok) throw new Error('Result data unavailable'); return response.json(); })]).then(([,data]) => { results=data; render(); }).catch(() => { $('#results-profile').textContent='Result data could not load. Read the tables in the repository README.'; });
+Promise.all([window.L2DModels.ready, fetch('data/results.json?v=7').then(response => { if(!response.ok) throw new Error('Result data unavailable'); return response.json(); })]).then(([,data]) => { results=data; render(); }).catch(() => { $('#results-profile').textContent='Result data could not load. Read the tables in the repository README.'; });
