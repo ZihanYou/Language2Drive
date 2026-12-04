@@ -143,7 +143,7 @@ assert results['tracks']['carla']['rows'][0]['L2D'] == 12.20
 assert results['tracks']['realsim']['rows'][1]['DrivingScore'] == 97.17
 care = next(row for row in results['tracks']['nuscenes']['rows'] if row['model'] == 'CARE-Drive')
 assert [care[m] for m in ('SemSISR', 'SemCFPS', 'SCS', 'PCS')] == [25.83, 1.67, 42.22, 8.75]
-assert care['regime'] == 'fine-tuned' and care['cohort'] == 'subsequent'
+assert care['regime'] == 'submitted' and care['cohort'] == 'subsequent'
 assert care['supplement']['SRG'] == 45.26 and care['supplement']['NBD'] == 9.07
 glance = next(row for row in results['tracks']['navsim']['rows'] if row['model'] == 'SuperGlance')
 assert [glance[m] for m in ('SemSISR', 'SemCFPS', 'SCS', 'PCS')] == [26.3, 0.0, 27.6, 23.6]

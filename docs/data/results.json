@@ -251,7 +251,7 @@
       "label": "NAVSIM",
       "profile": "paper historical scorer \u00b7 38 PCUs \u00b7 4 wordings",
       "decimals": 3,
-      "note": "Historical manuscript scorer. Unmarked rows are the original training-free manuscript baselines, shown to three decimals. SuperGlance is a later test on this benchmark: fine-tuned without Language2Drive test examples, transcribed to one decimal from arXiv:2611.19138v2. Do not pool these rows with NAVSIM corrected.",
+      "note": "Historical manuscript scorer. Unmarked rows are the original training-free manuscript baselines, shown to three decimals. SuperGlance is a later test on this benchmark and is marked Submitted. It did not use Language2Drive test examples. The earlier-scorer check is transcribed to one decimal from arXiv:2611.19138v2. Do not pool these rows with NAVSIM corrected.",
       "metrics": [
         "SemSISR",
         "SemCFPS",
@@ -302,7 +302,7 @@
           "PCS": 23.6,
           "decimals": 1,
           "cohort": "subsequent",
-          "regime": "fine-tuned",
+          "regime": "submitted",
           "detail": "Later evaluation on Language2Drive. Earlier scorer of the benchmark paper, transcribed to one decimal from arXiv:2611.19138v2. Trained with non-test instruction rows.",
           "provenance": {
             "kind": "paper",
@@ -378,7 +378,7 @@
           "SCS": 27.2,
           "PCS": 4.7,
           "cohort": "subsequent",
-          "regime": "fine-tuned",
+          "regime": "submitted",
           "role": "ablation",
           "detail": "Later evaluation on Language2Drive. Supervised SuperGlance trained without instruction rows. Table 7 of arXiv:2611.19138v2."
         },
@@ -389,7 +389,7 @@
           "SCS": 65.0,
           "PCS": 56.5,
           "cohort": "subsequent",
-          "regime": "fine-tuned",
+          "regime": "submitted",
           "detail": "Later evaluation on Language2Drive. Final RL checkpoint. Instruction rows are on non-evaluation scenes only. Table 7 of arXiv:2611.19138v2.",
           "provenance": {
             "kind": "paper",
@@ -405,7 +405,7 @@
       "label": "nuScenes",
       "profile": "v1.0-test \u00b7 60 held-out PCUs \u00b7 canonical",
       "decimals": 2,
-      "note": "Unmarked rows are the original training-free manuscript baselines. CARE-Drive is a later test on this benchmark: a reviewed fine-tune on NAVSIM v1 navtrain only, with no Language2Drive test examples (issue 2). Same canonical held-out profile, seed 0. Table values are native means at two decimals. SRG 45.26, NBD 9.07. Paired success 1/60: 1/17 lane-change/keep and 0/43 scoped speed. Canonical arms 120/120, held-out arms 720/720, failed 0.",
+      "note": "Unmarked rows are the original training-free manuscript baselines. CARE-Drive is a later test on this benchmark and is marked Submitted (issue 2). Training used NAVSIM v1 navtrain only, with no Language2Drive test examples. Same canonical held-out profile, seed 0. Table values are native means at two decimals. SRG 45.26, NBD 9.07. Paired success 1/60: 1/17 lane-change/keep and 0/43 scoped speed. Canonical arms 120/120, held-out arms 720/720, failed 0.",
       "metrics": [
         "SemSISR",
         "SemCFPS",
@@ -448,9 +448,9 @@
           "SCS": 42.22,
           "PCS": 8.75,
           "cohort": "subsequent",
-          "regime": "fine-tuned",
+          "regime": "submitted",
           "evidence": "https://github.com/ZihanYou/Language2Drive/issues/2",
-          "detail": "Later evaluation on Language2Drive. Unified A0 to C3 to D1 inference. Fine-tuned for 99 steps on NAVSIM v1 navtrain only. Checkpoint fixed before held-out inference.",
+          "detail": "Submitted result on Language2Drive. Unified A0 to C3 to D1 inference. 99 updates on NAVSIM v1 navtrain only. Checkpoint fixed before held-out inference.",
           "supplement": {
             "SRG": 45.26,
             "NBD": 9.07,
