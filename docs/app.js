@@ -75,6 +75,7 @@ function render() {
  rows.forEach((row, index) => {
   const tr = document.createElement('tr'); const name = document.createElement('td'); const rank = document.createElement('span');
   rank.className = 'rank'; rank.textContent = String(index+1).padStart(2,'0'); name.append(rank, window.L2DModels.link(row.model));
+  if (row.cohort === 'subsequent') name.append(mark('Later test', 'regime later', 'Evaluated on Language2Drive after the manuscript baselines.'));
   if (row.role === 'control') name.append(mark('Control', 'regime control', row.detail));
   else if (row.role === 'ablation') name.append(mark('Ablation', 'regime control', row.detail));
   else if (row.regime === 'fine-tuned') name.append(mark('Fine-tuned', 'regime', row.detail));

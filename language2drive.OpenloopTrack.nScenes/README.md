@@ -53,7 +53,7 @@ See [metric specification](docs/METRICS.md), [paper-to-code mapping](docs/PAPER_
 
 These values are computed from the provided normalized predictions. `config/paper_table9.json` stores the paper's rounded reference values only for the final assertion; it is not an input to any scoring kernel. Full-precision values are written to CSV/JSON before display rounding.
 
-The project [leaderboard](../../README.md#main-results--leaderboard) also lists reviewed results on this same canonical held-out profile. [CARE-Drive Eq. (36) Step 99](https://arxiv.org/abs/2611.15360) is a fine-tune on NAVSIM v1 navtrain only: SemSISR 25.83, SemCFPS 1.67, SCS 42.22, PCS 8.75 (SRG 45.26, NBD 9.07). It is not part of `scripts/reproduce_paper.py`.
+The project [leaderboard](../../README.md#main-results--leaderboard) also lists later tests on this same canonical held-out profile. [CARE-Drive Eq. (36) Step 99](https://arxiv.org/abs/2611.15360) was evaluated on Language2Drive after the manuscript baselines. It is a fine-tune on NAVSIM v1 navtrain only: SemSISR 25.83, SemCFPS 1.67, SCS 42.22, PCS 8.75 (SRG 45.26, NBD 9.07). It is not part of `scripts/reproduce_paper.py`.
 
 ## Evaluate your model
 
