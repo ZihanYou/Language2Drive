@@ -69,11 +69,22 @@ function render() {
   header.append(th);
  }); head.append(header);
  const body = $('#results-table tbody'); body.replaceChildren();
+ const digitsFor = (row) => Number.isInteger(row.decimals) ? row.decimals : (Number.isInteger(track.decimals) ? track.decimals : (activeTrack === 'navsim' ? 3 : 2));
+ const mark = (text, className, title) => { const span = document.createElement('span'); span.className = className; span.textContent = text; if (title) span.title = title; return span; };
  const rows = [...track.rows].sort((a,b) => b[activeMetric] - a[activeMetric] || a.model.localeCompare(b.model));
- rows.forEach((row, index) => { const tr = document.createElement('tr'); const name = document.createElement('td'); const rank = document.createElement('span'); rank.className = 'rank'; rank.textContent = String(index+1).padStart(2,'0'); name.append(rank, window.L2DModels.link(row.model)); tr.append(name);
- track.metrics.forEach(metric => { const td = document.createElement('td'); td.textContent = row[metric].toFixed(activeTrack === 'navsim' ? 3 : 2); const best = Math.max(...rows.map(r => r[metric])); if (row[metric] === best && best > 0) td.classList.add('best'); if (metric === activeMetric) td.classList.add('sort-column'); tr.append(td); }); body.append(tr); });
+ rows.forEach((row, index) => {
+  const tr = document.createElement('tr'); const name = document.createElement('td'); const rank = document.createElement('span');
+  rank.className = 'rank'; rank.textContent = String(index+1).padStart(2,'0'); name.append(rank, window.L2DModels.link(row.model));
+  if (row.role === 'control') name.append(mark('Control', 'regime control', row.detail));
+  else if (row.role === 'ablation') name.append(mark('Ablation', 'regime control', row.detail));
+  else if (row.regime === 'fine-tuned') name.append(mark('Fine-tuned', 'regime', row.detail));
+  if (row.evidence) { const link = document.createElement('a'); link.href = row.evidence; link.className = 'row-source'; link.textContent = 'issue'; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.title = 'Reviewed submission'; name.append(link); }
+  tr.append(name);
+  track.metrics.forEach(metric => { const td = document.createElement('td'); td.textContent = row[metric].toFixed(digitsFor(row)); const best = Math.max(...rows.map(r => r[metric])); if (row[metric] === best && best > 0) td.classList.add('best'); if (metric === activeMetric) td.classList.add('sort-column'); tr.append(td); });
+  body.append(tr);
+ });
  window.L2DMetrics.update(activeTrack, track);
- $('#results-note').textContent = activeTrack === 'navsim' ? 'Paper evaluation profile · five driving models · instruction-conditioned trajectory prediction.' : activeTrack === 'carla' ? 'Six driving systems · four instruction scopes · paired closed-loop evaluation.' : 'Training-free evaluation · native driving metrics and paired instruction-following scores.';
+ $('#results-note').textContent = track.note || (activeTrack === 'navsim' ? 'Paper evaluation profile · five driving models · instruction-conditioned trajectory prediction.' : activeTrack === 'carla' ? 'Six driving systems · four instruction scopes · paired closed-loop evaluation.' : 'Training-free evaluation · native driving metrics and paired instruction-following scores.');
  $('#results-panel').setAttribute('aria-labelledby', 'tab-' + activeTrack);
  $$('.results-tabs button').forEach(b => { const selected = b.dataset.track === activeTrack; b.setAttribute('aria-selected', String(selected)); b.tabIndex = selected ? 0 : -1; });
 }

@@ -92,6 +92,21 @@
       "paper": "https://arxiv.org/abs/2609.00111",
       "title": "Qwen-Drive-1.0: An Initial Step towards a Vision-Language Foundation Model for Autonomous Driving",
       "aliases": []
+    },
+    "SuperGlance": {
+      "paper": "https://arxiv.org/abs/2611.19138",
+      "title": "SuperGlance: Driving at a Glance with a Vision-Language Model",
+      "aliases": [
+        "SuperGlance, no instruction",
+        "SuperGlance, no instruction rows"
+      ]
+    },
+    "CARE-Drive Eq. (36) Step 99": {
+      "paper": "https://arxiv.org/abs/2611.15360",
+      "title": "CARE-Drive: Component-wise Alternating Refinement of Ego-Trajectories for Vision-Language-Action Driving",
+      "aliases": [],
+      "release": "https://github.com/marshal12138/CARE-Drive#checkpoints",
+      "source": "https://github.com/ZihanYou/Language2Drive/issues/2"
     }
   }
 }

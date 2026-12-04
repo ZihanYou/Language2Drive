@@ -29,7 +29,7 @@ tags:
 
 [![Code](https://img.shields.io/badge/Code-GitHub-202c39?style=flat-square&logo=github)](https://github.com/ZihanYou/Language2Drive)
 [![Benchmark](https://img.shields.io/badge/Benchmark-5_Backends-2b7a78?style=flat-square)](#benchmark-tracks)
-[![Leaderboard](https://img.shields.io/badge/Leaderboard-Training_Free_Baselines-68549c?style=flat-square)](#main-results--leaderboard)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-Reviewed_Results-68549c?style=flat-square)](#main-results--leaderboard)
 [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2610.16634)
 [![Benchmark Assets](https://img.shields.io/badge/Benchmark_Assets-Hugging_Face-e6a43a?style=flat-square)](https://huggingface.co/datasets/Mike087/Language2Drive)
 
@@ -61,7 +61,7 @@ Language2Drive evaluates whether changing a natural-language instruction changes
 - **Matched pairs:** same scene, initial state, non-language inputs and simulator seed; different mutually exclusive instructions.
 - **Four scopes:** atomic actions, persistent behaviors, scene-grounded navigation and long-horizon instruction programs.
 - **Five backends:** CARLA and RealSim closed loop; nuScenes, NAVSIM and WOD-E2E open loop.
-- **Training-free evaluation:** all reported baseline systems use the training-free protocol.
+- **Training regime:** manuscript baselines are training-free. Reviewed external rows may be fine-tuned on non-test data and are labeled on the leaderboard.
 - **Adapt once:** the unified SDK connects a model to all five native evaluators through one trajectory interface.
 
 ## 🔀 PCU: the core evaluation unit
@@ -149,7 +149,7 @@ nuScenes uses `ego_pose_origin`; RealSim uses `rig_origin`. The [adapter guide](
 
 ## 🏆 Main Results / Leaderboard
 
-**All reported systems use the training-free protocol.** Values below are transcribed from the supplied manuscript; all scores are **0–100, higher is better**. Systems are compared **within each track and profile**. [Project-page leaderboard source](https://github.com/ZihanYou/Language2Drive/blob/main/docs/index.html) · [Machine-readable results](https://github.com/ZihanYou/Language2Drive/blob/main/docs/data/results.json) · [Submission guide](https://github.com/ZihanYou/Language2Drive/blob/main/docs/LEADERBOARD.md).
+**Manuscript baselines use the training-free protocol.** Reviewed external results record their own training regime and are compared only inside the same track and scorer profile. Scores are **0–100, higher is better**. [Project-page leaderboard source](https://github.com/ZihanYou/Language2Drive/blob/main/docs/index.html) · [Machine-readable results](https://github.com/ZihanYou/Language2Drive/blob/main/docs/data/results.json) · [Submission guide](https://github.com/ZihanYou/Language2Drive/blob/main/docs/LEADERBOARD.md).
 
 Click a model name to read its paper. Explore the [interactive metric guide](https://ZihanYou.github.io/Language2Drive/#metric-explorer) for paired success, graded compliance and the L2D score.
 
@@ -198,6 +198,9 @@ v1.0-test · 60 held-out PCUs · canonical.
 | [UniDriveVLA](https://arxiv.org/abs/2604.02190) | 16.67 | 0.00 | 25.00 | 0.00 |
 | [OpenDriveVLA-0.5B](https://arxiv.org/abs/2503.23463) | 13.33 | 3.33 | 19.06 | 4.30 |
 | [OmniDrive](https://arxiv.org/abs/2405.01533) | 7.50 | 0.00 | 29.24 | 8.61 |
+| [CARE-Drive Eq. (36) Step 99](https://arxiv.org/abs/2611.15360) · fine-tuned · [issue](https://github.com/ZihanYou/Language2Drive/issues/2) | 25.83 | 1.67 | 42.22 | 8.75 |
+
+Manuscript rows are training-free. CARE-Drive Eq. (36) Step 99 is a reviewed fine-tune on NAVSIM v1 navtrain only, with no Language2Drive test examples. It uses the same `nuscenes-paper-1.0` canonical held-out profile, seed 0. Displayed values are the native means at two decimals. SRG 45.26, NBD 9.07. Paired success 1/60 (1/17 lane-change/keep, 0/43 scoped speed). Canonical arms 120/120.
 
 </details>
 
@@ -213,6 +216,29 @@ paper historical scorer · 38 PCUs · 4 wordings.
 | [DriveMA-2B](https://arxiv.org/abs/2605.31271) | 8.553 | 0.000 | 11.244 | 2.242 |
 | [ReCogDrive](https://arxiv.org/abs/2506.08052) | 0.000 | 0.000 | 4.400 | 0.000 |
 | [OneVL](https://arxiv.org/abs/2604.18486) | 3.618 | 0.000 | 8.428 | 0.000 |
+| [SuperGlance](https://arxiv.org/abs/2611.19138) · fine-tuned | 26.3 | 0.0 | 27.6 | 23.6 |
+
+Unmarked rows are the training-free manuscript baselines, shown to three decimals. SuperGlance is transcribed to one decimal from the earlier-scorer check in [arXiv:2611.19138v2](https://arxiv.org/abs/2611.19138). It is trained with instruction rows on non-evaluation scenes. Do not pool it with the corrected profile below.
+
+</details>
+
+<details>
+<summary><b>📊 NAVSIM corrected</b></summary>
+
+corrected scorer · 38 PCUs · 4 wordings. Transcribed from SuperGlance Table 7. Not the historical scorer.
+
+| System | SemSISR | SemCFPS | SCS | PCS |
+|---|---:|---:|---:|---:|
+| [Qwen-Drive-1.0-4B](https://arxiv.org/abs/2609.00111) | 15.8 | 0.0 | 25.3 | 2.8 |
+| [AutoVLA](https://arxiv.org/abs/2506.13757) | 18.8 | 0.0 | 30.2 | 5.4 |
+| [DriveMA-2B](https://arxiv.org/abs/2605.31271) | 20.4 | 0.0 | 30.6 | 6.7 |
+| [ReCogDrive](https://arxiv.org/abs/2506.08052) | 13.2 | 0.0 | 22.5 | 2.8 |
+| [OneVL](https://arxiv.org/abs/2604.18486) | 20.7 | 0.0 | 30.5 | 4.6 |
+| [SuperGlance, no instruction](https://arxiv.org/abs/2611.19138) · control | 11.8 | 0.0 | 26.2 | 6.2 |
+| [SuperGlance, no instruction rows](https://arxiv.org/abs/2611.19138) · ablation | 15.8 | 0.0 | 27.2 | 4.7 |
+| [SuperGlance](https://arxiv.org/abs/2611.19138) · fine-tuned | 40.5 | 21.1 | 65.0 | 56.5 |
+
+The five VLAs are the manuscript systems rescored with the current corrected scorer. SuperGlance is the final checkpoint. The control removes the instruction at test time. The ablation is supervised training without instruction rows. These one-decimal values were not recomputed in this repository.
 
 </details>
 
@@ -230,7 +256,7 @@ P0 · 241 PCUs · canonical.
 
 </details>
 
-The CARLA table includes the six principal systems; the paper's Senna high-level bridge is a separate diagnostic configuration. **NAVSIM numbers use the historical manuscript scorer.** New SDK runs use `score_corrected.py`; keep corrected evaluations in a separate leaderboard profile. Full protocol, coverage and failure denominators must accompany submissions. Rankings follow each track’s native metrics and evaluation profile.
+The CARLA table includes the six principal systems; the paper's Senna high-level bridge is a separate diagnostic configuration. **NAVSIM historical numbers use the manuscript scorer.** New SDK runs use `score_corrected.py`; the corrected profile is a separate table. Full protocol, coverage and failure denominators must accompany submissions. Rankings follow each track’s native metrics and evaluation profile. Fine-tuned rows are labeled and were trained without Language2Drive test examples.
 
 ### 📐 Reading the metrics
 

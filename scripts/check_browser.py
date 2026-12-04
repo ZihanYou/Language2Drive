@@ -25,7 +25,7 @@ with sync_playwright() as p:
   page.locator('img').evaluate_all('(images)=>images.forEach(i=>i.loading="eager")')
   page.wait_for_function('Array.from(document.images).every(i=>i.complete && i.naturalWidth > 0)')
   assert page.locator('img').evaluate_all('(images)=>images.every(i=>i.complete && i.naturalWidth > 0)')
-  for track,count in [('carla',6),('realsim',8),('nuscenes',4),('navsim',5),('wod',4)]:
+  for track,count in [('carla',6),('realsim',8),('nuscenes',5),('navsim',6),('navsim_corrected',8),('wod',4)]:
    page.locator(f'[data-track="{track}"]').click()
    assert page.locator('#results-table tbody tr').count()==count
   check_metrics(page, width)

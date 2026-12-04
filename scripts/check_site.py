@@ -132,7 +132,7 @@ vtt=(DOCS/'assets/demo/chapters.vtt').read_text()
 for segment in story['segments']:
     assert segment['title'] in vtt
 results = json.loads((DOCS / 'data/results.json').read_text())
-for track, count in {'carla': 6, 'realsim': 8, 'nuscenes': 4, 'navsim': 5, 'wod': 4}.items():
+for track, count in {'carla': 6, 'realsim': 8, 'nuscenes': 5, 'navsim': 6, 'navsim_corrected': 8, 'wod': 4}.items():
     table = results['tracks'][track]
     assert len(table['rows']) == count, f'Wrong {track} result count'
     assert len({r['model'] for r in table['rows']}) == count
@@ -141,6 +141,15 @@ for track, count in {'carla': 6, 'realsim': 8, 'nuscenes': 4, 'navsim': 5, 'wod'
         assert not row['model'].startswith('%')
 assert results['tracks']['carla']['rows'][0]['L2D'] == 12.20
 assert results['tracks']['realsim']['rows'][1]['DrivingScore'] == 97.17
+care = next(row for row in results['tracks']['nuscenes']['rows'] if row['model'] == 'CARE-Drive Eq. (36) Step 99')
+assert [care[m] for m in ('SemSISR', 'SemCFPS', 'SCS', 'PCS')] == [25.83, 1.67, 42.22, 8.75]
+assert care['regime'] == 'fine-tuned' and care['supplement']['SRG'] == 45.26 and care['supplement']['NBD'] == 9.07
+glance = next(row for row in results['tracks']['navsim']['rows'] if row['model'] == 'SuperGlance')
+assert [glance[m] for m in ('SemSISR', 'SemCFPS', 'SCS', 'PCS')] == [26.3, 0.0, 27.6, 23.6]
+corrected = {row['model']: row for row in results['tracks']['navsim_corrected']['rows']}
+assert [corrected['SuperGlance'][m] for m in ('SemSISR', 'SemCFPS', 'SCS', 'PCS')] == [40.5, 21.1, 65.0, 56.5]
+assert corrected['DriveMA-2B']['SemSISR'] == 20.4 and corrected['SuperGlance, no instruction']['role'] == 'control'
+assert 'navsim_corrected' in (DOCS / 'index.html').read_text()
 models = json.loads((DOCS / 'data/models.json').read_text())['models']
 references = {name: model for name, model in models.items()}
 for model in models.values():
@@ -164,4 +173,4 @@ assert [a['id'] for a in paper['affiliations']]==list(range(1,20))
 assert all(i in range(1,20) for a in paper['authors'] for i in a['affiliations'])
 for path in [DOCS/'index.html', ROOT/'README.md', ROOT/'huggingface/README.md']:
     assert 'Project Lead' in path.read_text() and 'ByteDance' not in path.read_text()
-print('PASS: all HTML/CSS references; 129 case clips; 66 CARLA target views; six maps, 54 locations and 24 tours; 28 paired CoT transcripts; film provenance; 27 manuscript rows; all model papers')
+print('PASS: all HTML/CSS references; 129 case clips; 66 CARLA target views; six maps, 54 locations and 24 tours; 28 paired CoT transcripts; film provenance; 37 leaderboard rows; all model papers')
