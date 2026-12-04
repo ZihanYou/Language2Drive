@@ -101,7 +101,7 @@
         "SuperGlance, no instruction rows"
       ]
     },
-    "CARE-Drive Eq. (36) Step 99": {
+    "CARE-Drive": {
       "paper": "https://arxiv.org/abs/2611.15360",
       "title": "CARE-Drive: Component-wise Alternating Refinement of Ego-Trajectories for Vision-Language-Action Driving",
       "aliases": [],

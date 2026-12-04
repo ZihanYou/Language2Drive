@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   let catalog = {};
-  const ready = fetch('data/models.json').then(response => {
+  const ready = fetch('data/models.json?v=6').then(response => {
     if (!response.ok) throw new Error('Model references unavailable');
     return response.json();
   }).then(data => {
