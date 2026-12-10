@@ -92,6 +92,21 @@ The model receives public observations and the active instruction. Geometric tar
 
 Click a model name to read its paper. Explore the [interactive metric guide](https://ZihanYou.github.io/Language2Drive/#metric-explorer) for paired success, graded compliance and the L2D score.
 
+### Current SOTA
+
+One leading system per track, taken from the tables below. Closed-loop tracks are ranked by **L2D**. Open-loop tracks are ranked by **SemCFPS**, then by **SemSISR** when the paired scores tie. Controls and ablations are left out. The two NAVSIM profiles stay separate.
+
+| Track | Profile | SOTA | Headline |
+|---|---|---|---|
+| CARLA-L2D | 64 PCUs · 3 expressions · seed 1 | [Alpamayo 1.5](https://arxiv.org/abs/2511.00088) | L2D 12.20 |
+| RealSim | 30 PCUs · seed 1701 | [Alpamayo2-Super](https://arxiv.org/abs/2511.00088) | L2D 9.22 |
+| nuScenes | 60 held-out PCUs · canonical | [OpenDriveVLA-0.5B](https://arxiv.org/abs/2503.23463) | SemCFPS 3.33 |
+| NAVSIM | historical scorer · 38 PCUs · 4 wordings | [SuperGlance](https://arxiv.org/abs/2611.19138) | SemSISR 26.3 |
+| NAVSIM | corrected scorer · 38 PCUs · 4 wordings | [SuperGlance](https://arxiv.org/abs/2611.19138) | SemCFPS 21.1 |
+| WOD-E2E | P0 · 241 PCUs · canonical | [DriveMA-2B](https://arxiv.org/abs/2605.31271) | SemCFPS 1.24 |
+
+On nuScenes, [CARE-Drive](https://arxiv.org/abs/2611.15360) leads SemSISR (25.83), SCS (42.22) and PCS (8.75). On RealSim, [SimLingo](https://arxiv.org/abs/2503.09594) leads CFPS (3.33). On WOD-E2E, [Qwen-Drive-SFT](https://arxiv.org/abs/2609.00111) leads SCS (50.58) and PCS (9.37).
+
 <details open>
 <summary><b>📊 CARLA-L2D</b></summary>
 
