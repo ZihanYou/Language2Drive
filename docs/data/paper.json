@@ -44,7 +44,7 @@
     {"id": 13, "short": "CAS", "name": "Chinese Academy of Sciences"},
     {"id": 14, "short": "HiThink", "name": "HiThink Research"},
     {"id": 15, "short": "HKUST(GZ)", "name": "The Hong Kong University of Science and Technology (Guangzhou)"},
-    {"id": 16, "short": "AMD", "name": "AMD"},
+    {"id": 16, "short": "UIUC", "name": "University of Illinois Urbana-Champaign"},
     {"id": 17, "short": "HKU", "name": "The University of Hong Kong"},
     {"id": 18, "short": "EPFL", "name": "EPFL"},
     {"id": 19, "short": "Li Auto", "name": "Li Auto Inc."}

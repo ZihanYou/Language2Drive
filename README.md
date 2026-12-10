@@ -15,7 +15,7 @@ Jiaqi Li<sup>17</sup>, Wenxuan Song<sup>15</sup>, Yanyuan Qiao<sup>18</sup>, Ben
 
 <sup>1</sup> THU · <sup>2</sup> SEU · <sup>3</sup> SJTU · <sup>4</sup> Adelaide · <sup>5</sup> BISTU · <sup>6</sup> Amazon · <sup>7</sup> BJTU<br>
 <sup>8</sup> WHU · <sup>9</sup> HUST · <sup>10</sup> USTC · <sup>11</sup> NIO · <sup>12</sup> UT Austin · <sup>13</sup> CAS<br>
-<sup>14</sup> HiThink · <sup>15</sup> HKUST(GZ) · <sup>16</sup> AMD · <sup>17</sup> HKU · <sup>18</sup> EPFL · <sup>19</sup> Li Auto
+<sup>14</sup> HiThink · <sup>15</sup> HKUST(GZ) · <sup>16</sup> UIUC · <sup>17</sup> HKU · <sup>18</sup> EPFL · <sup>19</sup> Li Auto
 
 <sub>* Core contributors &nbsp; † Project Lead &nbsp; ‡ Corresponding author</sub>
 
