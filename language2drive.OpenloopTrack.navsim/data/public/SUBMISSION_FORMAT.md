@@ -35,11 +35,11 @@ Minimal file structure:
 ```
 
 Reproduce the manuscript's historical scores from the track directory with
-evaluator-held sidecars:
+the [released evaluator sidecars](../evaluator_sidecars):
 
 ```sh
 sh scripts/run_paper_legacy_scoring.sh \
-  --sidecars /private/path/private_sidecars \
+  --sidecars data/evaluator_sidecars \
   --predictions predictions.json \
   --output scores.json
 ```

@@ -20,7 +20,7 @@ dataset and official model are planned releases on
 language2drive setup --tracks navsim --download
 language2drive configure --workspace . \
   --navsim-root /data/openscene/sensor_blobs/test \
-  --navsim-sidecars /data/l2d-navsim-sidecars --output .l2d/evaluation.json
+  --output .l2d/evaluation.json
 language2drive run --config .l2d/evaluation.json --tracks navsim \
   --adapter /path/to/my_adapter.py --model-python /path/to/model-env/bin/python \
   --output outputs/my-model
@@ -102,7 +102,7 @@ contract import errors are absorbed during scoring:
 
 ```sh
 sh scripts/run_paper_legacy_scoring.sh \
-  --sidecars /path/to/private_sidecars \
+  --sidecars data/evaluator_sidecars \
   --predictions /path/to/canonical.json \
   --rewrite-predictions /path/to/rewrites.json \
   --output /path/to/paper-legacy-scores.json
@@ -114,17 +114,19 @@ geometry. For geometry-aware scoring, install
 `python3 navsim_offline/score_corrected.py` with the same arguments. Keep the
 two profiles and their results distinct.
 
-Contract sidecars are held by the benchmark evaluator to preserve the test set.
-The scorer source is public so its contract logic and aggregation can be audited;
-official test labels are not included in the public inputs. `--rewrite-predictions`
+The [frozen evaluator sidecars](data/evaluator_sidecars) provide both scoring
+contracts for all 38 PCUs in version 1.0.0. The unified SDK uses this directory
+by default when it is present. Use the contracts during scoring only, after
+generating trajectories from `data/public`. Run
+`sha256sum -c data/EVALUATOR_SIDECAR_CHECKSUMS.sha256` from this track directory
+to verify the sidecar files. `--rewrite-predictions`
 accepts an object keyed by `canonical`, `paraphrase_1`, `paraphrase_2`, and
 `paraphrase_3`, each containing a normal submission. The scorer reports binary
 SemSISR and SemCFPS, graded SCS and PCS, family and tier breakdowns, and a
 recording-cluster bootstrap. Metric definitions are in
 [`docs/METRIC_SPEC.md`](docs/METRIC_SPEC.md).
 
-To exercise the complete scorer without official labels, run the synthetic
-speed-band example:
+To exercise the scorer on a small synthetic submission, run the speed-band example:
 
 ```sh
 python3 navsim_offline/score_corrected.py \

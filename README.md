@@ -256,7 +256,7 @@ language2drive setup --workspace ./l2d-workspace --tracks all --runtime --downlo
 language2drive setup --workspace ./l2d-workspace --tracks all --runtime --download
 ```
 
-`setup` probes Hugging Face and PyPI independently: reachable official endpoints are preferred; otherwise it selects the HF mirror and Tsinghua PyPI index. Override with `--network official` or `--network mirror`. Authenticated benchmark downloads require the official HF endpoint; credentials are never forwarded to mirrors by this SDK. Waymo assets require `--source-root /path/to/licensed/waymo`. nuScenes source images and frozen evaluator sidecars must be supplied where required. See [installation and resource access](docs/INSTALLATION.md).
+`setup` probes Hugging Face and PyPI independently: reachable official endpoints are preferred; otherwise it selects the HF mirror and Tsinghua PyPI index. Override with `--network official` or `--network mirror`. Authenticated benchmark downloads require the official HF endpoint; credentials are never forwarded to mirrors by this SDK. Waymo assets require `--source-root /path/to/licensed/waymo`. nuScenes requires source images. The [NAVSIM scoring contracts](language2drive.OpenloopTrack.navsim/data/evaluator_sidecars) are included in the repository. See [installation and resource access](docs/INSTALLATION.md).
 
 For an editable development checkout, clone the repository and run `python -m pip install -e '.[openloop]'`.
 

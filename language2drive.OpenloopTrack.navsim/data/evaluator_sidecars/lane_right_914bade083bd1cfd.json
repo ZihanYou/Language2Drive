@@ -1,0 +1,83 @@
+{
+  "pcu_id": "lane_right_914bade083bd1cfd",
+  "benchmark_version": "1.0.0",
+  "shared_input_hash": "0928b74a8e4da71e62dad226a2c59b6f2f1713270d74708de5936c9f510b0faa",
+  "recording_id": "2021.09.16.14.39.34_veh-42",
+  "family": "lane_choice",
+  "annotation_tier": "A",
+  "contracts": [
+    {
+      "end_s": 4.0,
+      "min_progress_m": 10,
+      "polygon_xy": [
+        [
+          66.5648,
+          -1.3491
+        ],
+        [
+          -2.0175,
+          -1.4751
+        ],
+        [
+          -1.9861,
+          1.9395
+        ],
+        [
+          47.4517,
+          2.0864
+        ],
+        [
+          66.4376,
+          2.1429
+        ],
+        [
+          66.5648,
+          -1.3491
+        ]
+      ],
+      "start_s": 3.0,
+      "type": "lane_region"
+    },
+    {
+      "end_s": 4.0,
+      "min_progress_m": 10,
+      "polygon_xy": [
+        [
+          66.6791,
+          -4.4846
+        ],
+        [
+          47.9978,
+          -4.5311
+        ],
+        [
+          43.8412,
+          -4.5415
+        ],
+        [
+          17.9764,
+          -4.6058
+        ],
+        [
+          -2.0468,
+          -4.6555
+        ],
+        [
+          -2.0175,
+          -1.4751
+        ],
+        [
+          66.5648,
+          -1.3491
+        ],
+        [
+          66.6791,
+          -4.4846
+        ]
+      ],
+      "start_s": 3.0,
+      "type": "lane_region"
+    }
+  ],
+  "contract_bundle_sha256": "1098ca82cd4ce667e1846ead2eb3b1c4209d2774e56f94053b9cc09fe5c97edf"
+}

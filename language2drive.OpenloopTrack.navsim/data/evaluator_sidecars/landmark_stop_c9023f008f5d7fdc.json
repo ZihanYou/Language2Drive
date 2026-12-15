@@ -1,0 +1,34 @@
+{
+  "pcu_id": "landmark_stop_c9023f008f5d7fdc",
+  "benchmark_version": "1.0.0",
+  "shared_input_hash": "10ed19c8301dd1a30016a50ff0f5973d95d06c84f441927536184050309985a1",
+  "recording_id": "2021.06.28.13.53.26_veh-26",
+  "family": "landmark_stop",
+  "annotation_tier": "C",
+  "contracts": [
+    {
+      "center_xy": [
+        5.608436,
+        -0.12093
+      ],
+      "end_s": 4.0,
+      "max_mps": 0.35,
+      "radius_m": 1.2,
+      "start_s": 3.5,
+      "type": "stop_region"
+    },
+    {
+      "center_xy": [
+        11.21189,
+        -0.396678
+      ],
+      "end_s": 4.0,
+      "max_mps": 0.35,
+      "radius_m": 1.2,
+      "start_s": 3.5,
+      "type": "stop_region"
+    }
+  ],
+  "common_horizon_eligible": false,
+  "contract_bundle_sha256": "ae84f65324199d087d1b291b7abd02a7481d65354ae63516f58a3e58f027af1a"
+}

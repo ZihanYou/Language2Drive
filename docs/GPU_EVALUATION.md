@@ -46,9 +46,10 @@ host administrator. The pinned upstream declares NVIDIA driver **570.x or newer*
 for its renderer; a working CUDA tensor alone does not establish this compatibility.
 `gpu-check` reports GPU visibility and this renderer requirement separately.
 Supply Waymo source data with `setup --source-root ...`.
-nuScenes test sensors and NAVSIM evaluator sidecars require their own authorized
-resource paths. Official NRE ego-hood files must also be available; the runtime
-keeps the frozen ego-mask configuration.
+Supply the path to authorized nuScenes test sensors. NAVSIM uses the
+[bundled scoring contracts](../language2drive.OpenloopTrack.navsim/data/evaluator_sidecars)
+by default. Use `--navsim-sidecars` to point to another copy. RealSim requires
+the official NRE ego-hood files for its frozen ego-mask configuration.
 
 ## Configure once
 
@@ -56,7 +57,6 @@ keeps the frozen ego-mask configuration.
 language2drive configure --workspace ./l2d-workspace --gpu 0 \
   --nuscenes-root /data/nuscenes \
   --navsim-root /data/openscene/sensor_blobs/test \
-  --navsim-sidecars /data/l2d-navsim-sidecars \
   --wod-release /data/l2d-wod-release \
   --ego-hood-dir /data/nre-artifacts/ego-hoods \
   --output ./evaluation.json

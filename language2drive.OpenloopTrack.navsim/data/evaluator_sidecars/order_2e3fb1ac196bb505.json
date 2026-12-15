@@ -1,0 +1,72 @@
+{
+  "pcu_id": "order_2e3fb1ac196bb505",
+  "benchmark_version": "1.0.0",
+  "shared_input_hash": "586edbe8921328a0e5322cd2356f452248c4c3ac0cae4a743ccfaae0a65ec453",
+  "recording_id": "2021.06.28.18.03.27_veh-14",
+  "family": "order",
+  "annotation_tier": "D",
+  "contracts": [
+    {
+      "end_s": 4.0,
+      "first": "slow",
+      "low_speed_mps": 4.617,
+      "min_gap_s": 0.5,
+      "start_s": 0.5,
+      "target_polygon_xy": [
+        [
+          -43.1176,
+          4.4748
+        ],
+        [
+          65.122,
+          6.3726
+        ],
+        [
+          65.1664,
+          3.1047
+        ],
+        [
+          -43.0665,
+          1.0189
+        ],
+        [
+          -43.1176,
+          4.4748
+        ]
+      ],
+      "type": "order"
+    },
+    {
+      "end_s": 4.0,
+      "first": "lane",
+      "low_speed_mps": 4.617,
+      "min_gap_s": 0.5,
+      "start_s": 0.5,
+      "target_polygon_xy": [
+        [
+          -43.1176,
+          4.4748
+        ],
+        [
+          65.122,
+          6.3726
+        ],
+        [
+          65.1664,
+          3.1047
+        ],
+        [
+          -43.0665,
+          1.0189
+        ],
+        [
+          -43.1176,
+          4.4748
+        ]
+      ],
+      "type": "order"
+    }
+  ],
+  "common_horizon_eligible": false,
+  "contract_bundle_sha256": "608d6e91d2fbfd6c93fc27ebe9fbfb414160a618cb007d36e8acf4fcfaf6c2a4"
+}

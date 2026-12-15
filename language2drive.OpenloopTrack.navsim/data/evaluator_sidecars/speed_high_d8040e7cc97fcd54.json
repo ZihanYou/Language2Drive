@@ -1,0 +1,25 @@
+{
+  "pcu_id": "speed_high_d8040e7cc97fcd54",
+  "benchmark_version": "1.0.0",
+  "shared_input_hash": "d2617999a6a7442651a0d80111c7df1d83ca5c94cc23cc225a6221c492114aad",
+  "recording_id": "2021.09.16.14.39.34_veh-42",
+  "family": "speed_band",
+  "annotation_tier": "B",
+  "contracts": [
+    {
+      "end_s": 4.0,
+      "max_mps": 5.5,
+      "min_mps": 3.5,
+      "start_s": 1.5,
+      "type": "speed_band"
+    },
+    {
+      "end_s": 4.0,
+      "max_mps": 8.5,
+      "min_mps": 6.5,
+      "start_s": 1.5,
+      "type": "speed_band"
+    }
+  ],
+  "contract_bundle_sha256": "e76cdbc219de241e3e4642f72d27432ae47200cb97e41f2374dfd95cf37d1468"
+}

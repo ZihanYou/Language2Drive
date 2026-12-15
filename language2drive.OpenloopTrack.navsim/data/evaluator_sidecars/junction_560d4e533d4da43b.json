@@ -1,0 +1,40 @@
+{
+  "pcu_id": "junction_560d4e533d4da43b",
+  "benchmark_version": "1.0.0",
+  "shared_input_hash": "cfdc6cb11eedf0d9d78dea64551ee345a6197c544a669f4a7848544010f97116",
+  "recording_id": "2021.09.16.13.53.10_veh-42",
+  "family": "branch_choice",
+  "annotation_tier": "A",
+  "contracts": [
+    {
+      "center_xy": [
+        10.243539,
+        6.184001
+      ],
+      "heading_rad": 1.17234,
+      "heading_tolerance_rad": 0.45,
+      "junction_connector_fid": 18396,
+      "min_progress_m": 6.0,
+      "radius_m": 1.5,
+      "speed_limit_mps": 11.17568171658471,
+      "turn_type_fid": 1,
+      "type": "goal_region"
+    },
+    {
+      "center_xy": [
+        12.106326,
+        10.608939
+      ],
+      "heading_rad": 1.173667,
+      "heading_tolerance_rad": 0.45,
+      "junction_connector_fid": 19991,
+      "min_progress_m": 6.0,
+      "radius_m": 1.5,
+      "speed_limit_mps": 11.17568171658471,
+      "turn_type_fid": 0,
+      "type": "goal_region"
+    }
+  ],
+  "common_horizon_eligible": false,
+  "contract_bundle_sha256": "54bdc97f9d28e3c2447363ba00161f2b7904318ebb13f5ea27f8af32112bf08e"
+}

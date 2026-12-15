@@ -6,6 +6,9 @@ This is the first frozen benchmark release. It contains 38 human-approved PCUs
 from 19 NAVSIM/OpenScene test recordings. The released set contains only
 approved PCUs.
 
+The [evaluator sidecars](../evaluator_sidecars) make the frozen 1.0.0
+scoring contracts available for local evaluation.
+
 ## Distribution
 
 - Tier A: 14 PCUs

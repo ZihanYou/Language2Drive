@@ -1,0 +1,101 @@
+{
+  "pcu_id": "object_speed_f75a0625e7239d36",
+  "benchmark_version": "1.0.0",
+  "shared_input_hash": "b2627b0555042aa13756bcfa06415e41eebd54d84e09b79359d2e5b3f55f6f1c",
+  "recording_id": "2021.06.03.18.47.39_veh-35",
+  "family": "object_speed",
+  "annotation_tier": "B",
+  "contracts": [
+    {
+      "end_s": 4.0,
+      "max_gap_m": 38.0,
+      "max_mps": 4.2,
+      "min_gap_m": 3.0,
+      "min_longitudinal_gap_m": 2.0,
+      "min_mps": 2.8,
+      "start_s": 1.5,
+      "target_positions_xy": [
+        [
+          19.9689,
+          -0.07494
+        ],
+        [
+          23.57434,
+          -0.10042
+        ],
+        [
+          27.49449,
+          -0.07195
+        ],
+        [
+          31.72848,
+          -0.05492
+        ],
+        [
+          36.07141,
+          -0.00587
+        ],
+        [
+          40.85436,
+          0.01735
+        ],
+        [
+          45.68404,
+          0.03511
+        ],
+        [
+          50.70432,
+          0.05114
+        ]
+      ],
+      "target_track_token": "a57577d148a65d59",
+      "type": "object_speed"
+    },
+    {
+      "end_s": 4.0,
+      "max_gap_m": 38.0,
+      "max_mps": 6.2,
+      "min_gap_m": 3.0,
+      "min_longitudinal_gap_m": 2.0,
+      "min_mps": 4.8,
+      "start_s": 1.5,
+      "target_positions_xy": [
+        [
+          19.9689,
+          -0.07494
+        ],
+        [
+          23.57434,
+          -0.10042
+        ],
+        [
+          27.49449,
+          -0.07195
+        ],
+        [
+          31.72848,
+          -0.05492
+        ],
+        [
+          36.07141,
+          -0.00587
+        ],
+        [
+          40.85436,
+          0.01735
+        ],
+        [
+          45.68404,
+          0.03511
+        ],
+        [
+          50.70432,
+          0.05114
+        ]
+      ],
+      "target_track_token": "a57577d148a65d59",
+      "type": "object_speed"
+    }
+  ],
+  "contract_bundle_sha256": "46fdc6cd04b174adf2ee3b87076ee61aee472a53800ee16b87710d94846d6384"
+}

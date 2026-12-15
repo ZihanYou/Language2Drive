@@ -16,8 +16,9 @@ satisfy their own frozen contract and reject the opposite contract.
 
 - `data/public_test_set.tar.gz`: compact public PCU inputs, instructions,
   paraphrases, sensor references, and the public manifest.
-- `navsim_offline/`: scorer and contract verifier source. Contract
-  sidecars are retained by the benchmark evaluator.
+- `navsim_offline/`: scorer and contract verifier source.
+- [`data/evaluator_sidecars/`](../evaluator_sidecars): frozen contracts for
+  scoring all 38 PCUs. Generate trajectories using the public inputs only.
 - `submission_schema.json`: canonical prediction JSON schema.
 - `manifest.json`: selected PCU identifiers, coordinate frame, and version.
 

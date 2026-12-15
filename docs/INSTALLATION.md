@@ -54,7 +54,7 @@ Full live RealSim bootstrapping can obtain its own Python 3.12 through uv; the S
 - CARLA: `Mike087/Language2Drive` benchmark/runtime manifests and fixed revision; substantial disk space is needed. Read [the native CARLA guide](../language2drive.carla/README.md).
 - RealSim: authorized HF bundle and scenes. Its historical dataset prefix is `langauge2drive.RealSim` (spelling retained by native downloader). `setup --runtime --download` retrieves the bundle, its scene assets and the pinned renderer image after obtaining NVIDIA dataset access.
 - nuScenes: native pinned replay bundle is downloaded by setup when authorized; source sensor images require official nuScenes test access and `sensor_root`. The replay bundle can reproduce frozen predictions without re-running model inference.
-- NAVSIM: `--sensors --cameras-only` retrieves camera shards. Evaluator sidecars are a separate frozen resource; the toy sidecars are only for interface/scorer tests.
+- NAVSIM: `--sensors --cameras-only` retrieves camera shards. The workspace includes the [frozen scoring contracts](../language2drive.OpenloopTrack.navsim/data/evaluator_sidecars).
 - WOD-E2E: provide `--source-root /path/to/licensed/Waymo` to native preparation. The SDK cannot obtain licensed raw validation assets for you.
 
 ## RealSim unified driver

@@ -1,0 +1,101 @@
+{
+  "pcu_id": "object_speed_978a075464b39b49",
+  "benchmark_version": "1.0.0",
+  "shared_input_hash": "7c451c8021568ec5dbb38ebc12f70844f10c93cfef66fd6c70a7bbeceaf35682",
+  "recording_id": "2021.06.03.17.06.58_veh-35",
+  "family": "object_speed",
+  "annotation_tier": "B",
+  "contracts": [
+    {
+      "end_s": 4.0,
+      "max_gap_m": 38.0,
+      "max_mps": 3.2,
+      "min_gap_m": 3.0,
+      "min_longitudinal_gap_m": 2.0,
+      "min_mps": 1.8,
+      "start_s": 1.5,
+      "target_positions_xy": [
+        [
+          22.53314,
+          -0.12364
+        ],
+        [
+          25.79589,
+          -0.10183
+        ],
+        [
+          29.05848,
+          -0.10153
+        ],
+        [
+          32.40386,
+          -0.0549
+        ],
+        [
+          35.62758,
+          -0.0314
+        ],
+        [
+          38.86281,
+          0.01908
+        ],
+        [
+          42.15749,
+          0.00133
+        ],
+        [
+          45.4121,
+          0.03308
+        ]
+      ],
+      "target_track_token": "2f27684c8db954cc",
+      "type": "object_speed"
+    },
+    {
+      "end_s": 4.0,
+      "max_gap_m": 38.0,
+      "max_mps": 5.2,
+      "min_gap_m": 3.0,
+      "min_longitudinal_gap_m": 2.0,
+      "min_mps": 3.8,
+      "start_s": 1.5,
+      "target_positions_xy": [
+        [
+          22.53314,
+          -0.12364
+        ],
+        [
+          25.79589,
+          -0.10183
+        ],
+        [
+          29.05848,
+          -0.10153
+        ],
+        [
+          32.40386,
+          -0.0549
+        ],
+        [
+          35.62758,
+          -0.0314
+        ],
+        [
+          38.86281,
+          0.01908
+        ],
+        [
+          42.15749,
+          0.00133
+        ],
+        [
+          45.4121,
+          0.03308
+        ]
+      ],
+      "target_track_token": "2f27684c8db954cc",
+      "type": "object_speed"
+    }
+  ],
+  "contract_bundle_sha256": "2aaebdd27c905b1571e31656d935e04c01e776f0d122f1b3925611e4e89b4c8a"
+}
