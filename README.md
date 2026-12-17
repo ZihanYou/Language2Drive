@@ -19,9 +19,11 @@ Jiaqi Li<sup>17</sup>, Wenxuan Song<sup>15</sup>, Yanyuan Qiao<sup>18</sup>, Ben
 
 <sub>* Core contributors &nbsp; † Project Lead &nbsp; ‡ Corresponding author</sub>
 
+**ICLR 2027**<br>
 **Same scene. Same seed. Different instructions.**<br>
 Measure whether language changes what a driving VLA actually does.
 
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-B31B1B?style=flat-square)](https://arxiv.org/abs/2610.16634)
 [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2610.16634)
 [![Project Page](https://img.shields.io/badge/Project_Page-GitHub_Pages-336b91?style=flat-square&logo=googlechrome&logoColor=white)](https://ZihanYou.github.io/Language2Drive/)
 [![PyPI](https://img.shields.io/pypi/v/language2drive?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/project/language2drive/)
@@ -420,14 +422,15 @@ These checks validate SDK behavior, page assets and a clean wheel installation. 
 
 ## 📚 Citation
 
-If Language2Drive supports your research, please cite our paper.
+Language2Drive is an ICLR 2027 paper. If it supports your research, please cite it.
 
 ```bibtex
 @article{you2026language2drive,
   title={Language2Drive: Do Vision-Language-Action Models Really Follow the Instructions in Autonomous Driving?},
   author={You, Zihan and Fan, Zehua and Lyu, Wenqi and Wang, Aoqi and Wang, Ni and Yang, Yifei and Zhao, Linge and Li, Huan and Ang, Sining and Yang, Yuguang and others},
   journal={arXiv preprint arXiv:2610.16634},
-  year={2026}
+  year={2026},
+  note={ICLR 2027}
 }
 ```
 
